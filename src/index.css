@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-void-bg: #020617;
+  --color-void-cyan: #22d3ee;
+  --color-void-fuchsia: #d946ef;
+}
+
+@layer base {
+  body {
+    @apply bg-void-bg text-void-cyan font-sans overflow-hidden;
+  }
+}
+
+@layer components {
+  .crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(
+      rgba(18, 16, 16, 0) 50%,
+      rgba(0, 0, 0, 0.1) 50%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.03),
+      rgba(0, 255, 0, 0.01),
+      rgba(0, 0, 255, 0.03)
+    );
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  .glow-cyan {
+    text-shadow: 0 0 10px rgba(34, 211, 238, 0.5), 0 0 20px rgba(34, 211, 238, 0.3);
+  }
+
+  .glow-fuchsia {
+    text-shadow: 0 0 10px rgba(217, 70, 239, 0.5), 0 0 20px rgba(217, 70, 239, 0.3);
+  }
+
+  .box-glow-cyan {
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+  }
+
+  .box-glow-fuchsia {
+    box-shadow: 0 0 15px rgba(217, 70, 239, 0.4);
+  }
+}
